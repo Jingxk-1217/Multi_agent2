@@ -1,0 +1,47 @@
+# 大模型配置
+llm:
+  provider: "deepseek"
+  model: "deepseek-chat"
+  api_key: "${DEEPSEEK_API_KEY}"
+  temperature: 0.1
+  max_tokens: 2048
+
+# 数据库配置
+database:
+  path: "./data/company.db"
+
+# NL2SQL配置
+nl2sql:
+  num_examples: 3   # Few-shot示例数量
+
+# 记忆配置
+memory:
+  long_term_db: "./data/long_term_memory.db"  # 长期记忆数据库路径
+  short_term_db: "./data/short_term_checkpoint.db"  # 短期记忆持久化路径（SqliteSaver）
+  short_term_max_tokens: 1000  # 短期记忆最大token数
+  compression_threshold: 10  # 超过10条消息开始压缩
+  auto_extract_knowledge: true  # 会话中自动提取知识（6轮对话后）
+  # Chroma 向量检索配置
+  vector_search:
+    enabled: true                    # 启用向量检索（false时回退LIKE匹配）
+    embedding_model: "all-MiniLM-L6-v2"  # 本地 embedding 模型（~80MB）
+    chroma_persist_path: "./data/chroma_db"  # Chroma 持久化目录
+    top_k: 5                         # 检索返回Top-K结果
+    similarity_threshold: 0.5        # 最低相似度阈值（0-1）
+
+# 联网搜索配置（DeepSearch）
+search:
+  tavily_api_key: "${TAVILY_API_KEY}"  # Tavily API Key，申请地址：https://tavily.com
+  max_results: 5  # 每次搜索返回最大结果数
+
+# Langfuse 全链路追踪配置
+langfuse:
+  enabled: false                    # 启用 Langfuse 追踪
+  public_key: "${LANGFUSE_PUBLIC_KEY}"
+  secret_key: "${LANGFUSE_SECRET_KEY}"
+  host: "https://cloud.langfuse.com"
+
+# 评测配置
+evaluation:
+  gold_dataset_path: "./evaluation/gold_dataset.jsonl"
+  report_output_dir: "./evaluation/reports"
